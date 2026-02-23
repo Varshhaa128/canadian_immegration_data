@@ -1,0 +1,10 @@
+import pandas as pd, matplotlib.pyplot as plt
+data=pd.read_csv('C:/Users/Lenovo/Downloads/canadian_immegration_data.csv').set_index('Country')
+years=list(map(str,range(1980,2014))); y90=list(map(str,range(1990,2014)))
+data.loc[data[y90].sum(axis=1).nlargest(6).index,y90].T.plot(kind='area'); plt.show()
+data.loc['India',years].plot(kind='bar'); plt.show()
+data.loc[['India','Philippines','China'],years].T.plot(kind='box'); plt.show()
+data.loc[['India','France'],years].T.plot(kind='area'); plt.show()
+data.loc[['India','France'],years].sum(axis=1).plot(kind='pie',autopct='%1.1f%%'); plt.show()
+data.loc[['Fiji','Singapore'],'2013'].plot(kind='bar'); plt.show()
+data.loc[['Fiji','Singapore'],'2013'].plot(kind='hist'); plt.show() 
